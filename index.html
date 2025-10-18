@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gids van mijn Woonplaats: Gavere</title>
+    <!-- Laad Tailwind CSS voor utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Laad extern lettertype voor de koptekst (Oswald) -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet">
+    <style>
+        /* Aangepaste Stijlen voor Layout en Responsiviteit */
+        /* Header Achtergrondafbeelding en Extern Lettertype */
+        .header-bg {
+            /* Achtergrondafbeelding gewijzigd naar FOTO VAN GAVERE */
+            background-image: url('gavere stad.jpg');
+            background-size: cover;
+            background-position: center;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px; /* Voldoet aan padding-eis */
+        }
+
+        .header-bg h1 {
+            /* Gebruik van extern lettertype: Oswald */
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem; /* Groot formaat */
+            color: white;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+            padding: 5px; /* Voldoet aan padding-eis */
+            text-align: center;
+        }
+
+        /* --- Algemene Mobile First Stijl --- */
+        body {
+            background-color: #f7f7f7; /* Achtergrondkleur gehele pagina */
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .content-wrapper {
+            /* Elementen in de <body> staan horizontaal in het midden */
+            max-width: 1100px;
+            margin: 0 auto; /* Automatische linker- en rechtermarge */
+            background-color: white; /* Body elementen hebben andere kleuren */
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            min-height: 80vh;
+        }
+
+        /* Voldoet aan Padding Eis (minimaal 5px) */
+        main > section {
+            padding: 15px;
+        }
+
+        /* --- Rechterdeel Stijl (9 Kolommen) --- */
+        .right-articles {
+            background-color: #f0f8ff; /* Andere achtergrondkleur voor het rechterdeel */
+        }
+
+        /* Stijl voor de artikelen: Afbeelding rechts van de tekst (Mobiel: Stacking) */
+        .article-content {
+            display: flex;
+            flex-direction: column; /* MOBILE FIRST: Stapelt op elkaar */
+            gap: 10px;
+            margin-bottom: 20px;
+            background-color: white;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .article-content img {
+            width: 100%; /* Afbeelding is 100% breed op mobiel */
+            height: auto;
+            border-radius: 4px;
+        }
+
+        /* --- Media Query voor Desktop Layout (Minimaal één mediaquery) --- */
+        @media (min-width: 768px) {
+            /* Horizontale Lay-out voor het Centrale Gedeelte */
+            .main-grid {
+                display: grid;
+                /* Linkerdeel 2 kolommen, Rechterdeel 9 kolommen. 
+                   De ratio 2:9 komt overeen met ongeveer 18% en 82% van de totale breedte. */
+                grid-template-columns: 2fr 9fr; 
+                gap: 20px;
+                padding: 20px;
+            }
+
+            /* Links (Feitjes): twee kolommen voor de lijst */
+            .left-facts {
+                column-count: 2; 
+                column-gap: 15px;
+                border-right: 1px solid #eee;
+            }
+
+            /* Artikelen (Rechts): Afbeelding rechts van de tekst */
+            .article-content {
+                flex-direction: row; /* DESKTOP: Plaatst elementen naast elkaar */
+                align-items: flex-start;
+            }
+
+            .article-content img {
+                width: 120px; /* Vaste kleine breedte voor desktop */
+                min-width: 120px;
+                margin-left: 15px; /* Afbeelding staat rechts van de tekst */
+            }
+
+            .article-text {
+                flex-grow: 1;
+            }
+        }
+        
+        /* Footer Stijl */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px; /* Voldoet aan padding-eis */
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content-wrapper">
+        <!-- HEADER: Naam Woonplaats met Achtergrondafbeelding -->
+        <header class="header-bg">
+            <h1>GAVERE</h1>
+        </header>
+
+        <!-- CENTRAAL GEDEELTE (MOBILE FIRST & RESPONSIVE GRID) -->
+        <main class="main-grid">
+
+            <!-- LINKERDEEL (2 KOLOMMEN op Desktop) -->
+            <section class="left-facts">
+                <h2 class="text-xl font-bold mb-4" style="color:#2a6699;">Feitjes over Gavere</h2>
+                <ul class="list-disc list-inside space-y-2 text-sm">
+                    <li>Gelegen in de provincie Oost-Vlaanderen.</li>
+                    <li>De gemeente ligt aan de rivier de Schelde.</li>
+                    <li>Telt ongeveer 13.000 inwoners.</li>
+                    <li>Bekend van de Gaverse fietsbrug over de Schelde.</li>
+                    <li>Heeft de deelgemeenten Asper, Baaigem, Dikkelvenne, Semmerzake en Vurste.</li>
+                </ul>
+            </section>
+
+            <!-- RECHTERDEEL (9 KOLOMMEN op Desktop) met Aparte Achtergrondkleur -->
+            <section class="right-articles">
+                <h2 class="text-2xl font-bold mb-4" style="color:#2a6699;">Bezienswaardigheden in Gavere</h2>
+
+                <!-- ARTIKEL 1: Kasteel Grenier -->
+                <div class="article-content">
+                    <div class="article-text">
+                        <h3 class="text-lg font-semibold mb-2">Kasteel Grenier (Semmerzake)</h3>
+                        <p class="text-sm">
+                            Kasteel Grenier, gelegen in Semmerzake, is een indrukwekkend neogotisch kasteel met een rijke geschiedenis. Hoewel het privébezit is, biedt de omgeving prachtige wandelpaden. Het is een prominent architectonisch herkenningspunt in de regio. Het kasteel staat bekend om zijn schilderachtige uitstraling, vooral bij zonsondergang.
+                        </p>
+                    </div>
+                    <!-- Afbeelding staat rechts van de tekst (op desktop) -->
+                    <img src="Kasteel grenier.jpg" alt="Afbeelding van Kasteel Grenier in Semmerzake">
+                </div>
+
+                <!-- ARTIKEL 2: De Schelde en Oude Scheldearm -->
+                <div class="article-content">
+                    <div class="article-text">
+                        <h3 class="text-lg font-semibold mb-2">De Schelde en Oude Scheldearm</h3>
+                        <p class="text-sm">
+                            De Schelde stroomt door de gemeente en is essentieel voor het landschap van Gavere. De Oude Scheldearm bij Dikkelvenne is een beschermd natuurgebied, ideaal voor rustige wandelingen en vogelspotten. Dit gebied is perfect voor natuurliefhebbers die willen ontsnappen aan de drukte.
+                        </p>
+                    </div>
+                    <!-- Afbeelding staat rechts van de tekst (op desktop) -->
+                    <img src="Gavere_Oude_Scheldearm.jpg" alt="Afbeelding van de Oude Scheldearm bij Dikkelvenne">
+                </div>
+            </section>
+
+        </main>
+        <!-- EINDE CENTRAAL GEDEELTE -->
+    </div>
+
+    <!-- FOOTER: Copyrightvermelding -->
+    <footer>
+        <p>&copy; 2025 Gavere Gids | Alle rechten voorbehouden. Ontworpen met Mobile First.</p>
+    </footer>
+
+</body>
+</html>
